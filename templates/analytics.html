@@ -1,0 +1,135 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f0f;
+            color: #00ff9f;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 32px;
+            text-shadow: 0 0 10px #00ff9f;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+            padding: 25px;
+            background: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0,255,159,0.25);
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: #00ff9f;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #00cc7a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📊 Weekly Analytics</h1>
+
+    <div class="container">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <a href="/welcome" class="back-btn">⬅ Back</a>
+
+    <script>
+        const labels = {{ data | map(attribute='day') | list | tojson }};
+        const values = {{ data | map(attribute='percent') | list | tojson }};
+
+        const ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Completion %',
+                    data: values,
+                    backgroundColor: '#00ff9f',
+                    borderRadius: 10,
+                }]
+            },
+            options: {
+                animation: {
+                    duration: 1200
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#00ff9f'
+                        }
+                    },
+                    datalabels: {
+                        color: '#ffffff',
+                        anchor: 'end',
+                        align: 'top',
+                        formatter: function(value) {
+                            return value + '%';
+                        },
+                        font: {
+                            weight: 'bold',
+                            size: 14
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            color: '#00ff9f'
+                        },
+                        grid: {
+                            color: '#333'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#00ff9f'
+                        },
+                        grid: {
+                            color: '#333'
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    </script>
+
+</body>
+</html>
+

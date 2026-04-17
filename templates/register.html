@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">⚡ TopicsTracker</div>
+
+    <div class="nav-links">
+        <span>Welcome, {{ name }}</span>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+<h1>TOPICS TO LEARN</h1>
+<div class="container">
+    <h2>Register</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Name"><br>
+        <input type="text" name="username" placeholder="Username"><br>
+        <input type="password" name="password" placeholder="Password"><br>
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+</body>
+<footer>
+    <p>&copy; 2026 Topic's to Learn. All rights reserved.</p>
+</footer>
+</html>

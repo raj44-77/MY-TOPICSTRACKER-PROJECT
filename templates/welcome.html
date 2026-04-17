@@ -1,0 +1,105 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<nav class="navbar">
+    <div class="logo">⚡ TopicsTracker</div>
+
+    <div class="nav-links">
+        <span>Welcome, {{ name }}</span>
+
+        <a href="/analytics" class="nav-btn analytics-btn">📊 Analytics</a>
+
+        <a href="/logout" class="nav-btn logout-btn">🚪 Logout</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <!-- Header -->
+    <h2 style="margin-bottom:5px;">Welcome {{ name }}</h2>
+    <h3 style="margin-top:0; color:#aaa;">Here's Your Topic's Status</h3>
+
+    <!-- Progress Section -->
+    <div class="progress-container">
+
+        <p><b>Progress:</b> {{ percent }}%</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ percent }}%"></div>
+        </div>
+
+    </div>
+    <div class="streak-box">
+    🔥 <span class="streak-number">{{ streak }}</span>
+    <span class="streak-text">Day Streak</span>
+         </div>
+         
+
+    <!-- Add Skill -->
+    <a href="/add_skill">
+        <button style="margin-bottom:15px;">+ Add Skill</button>
+    </a>
+
+    <!-- Skills List -->
+    <ul style="list-style: none; padding: 0; margin-top: 10px;">
+        {% for skill in skills %}
+
+        <li style="
+            margin: 10px 0;
+            background-color:#2b2b2b;
+            padding:12px;
+            border-radius:8px;
+        ">
+
+            <!-- Top Row -->
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+
+                <!-- Skill Name -->
+                <a href="/toggle/{{ skill.id }}" style="text-decoration:none; color:white;">
+                    {{ skill.name }}
+
+                    {% if skill.done %}
+                        <span style="color:#00ff88;">✅</span>
+                    {% else %}
+                        <span style="color:#ff4d4d;">❌</span>
+                    {% endif %}
+                </a>
+
+                <!-- Delete -->
+                <a href="/delete/{{ skill.id }}" 
+                   onclick="return confirm('Delete this skill?')" 
+                   style="color:red;">
+                    🗑️
+                </a>
+
+            </div>
+
+            <!-- ✅ FIXED TIMESTAMP -->
+            <div style="font-size:12px; color:#888; margin-top:5px;">
+                {% if skill.done %}
+                    ⏱ Completed: {{ skill.completed_at_ist }}
+                {% else %}
+                    🕒 Added: {{ skill.created_at_ist }}
+                {% endif %}
+            </div>
+
+        </li>
+
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
+```
